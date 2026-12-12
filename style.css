@@ -33,6 +33,7 @@ ul,ol{list-style:none}
 
 /* Stickers: the only buttons */
 .sticker{display:inline-block;font:700 1.05rem/1 var(--body);text-decoration:none;padding:13px 20px 12px;background:var(--magenta);color:var(--white);transform:rotate(-2deg);transition:transform .15s}
+.sticker-alt{transform:rotate(1.6deg)}
 .sticker:hover{transform:rotate(0) scale(1.04)}
 .sticker-white{background:var(--white);color:var(--navy)}
 
@@ -62,7 +63,8 @@ ul,ol{list-style:none}
 .cover-in{display:grid;gap:40px}
 .cover h1{font:700 clamp(2.5rem,10.5vw,4.2rem)/1.06 var(--printed)}
 .cover-sub{font-size:1.15rem;line-height:1.5;color:rgba(255,255,255,.9);max-width:30em;margin:18px 0 26px}
-.cover-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+.cover-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.cover-actions .sticker{font-size:1.25rem;padding:17px 28px 16px}
 .plain-link{font-weight:600;text-underline-offset:.25em;text-decoration-thickness:1.5px}
 .plain-link:hover{color:var(--teal-light)}
 .cover-photo{margin:0;max-width:460px}
