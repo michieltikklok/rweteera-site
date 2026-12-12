@@ -39,7 +39,8 @@ ul,ol{list-style:none}
 /* Top bar */
 .bar{position:sticky;top:0;z-index:40;background:var(--navy);color:var(--white);border-bottom:1px solid rgba(255,255,255,.14)}
 .bar-in{max-width:1100px;margin:0 auto;padding:0 18px 0 26px;min-height:58px;display:flex;align-items:center;gap:18px}
-.brand{font:700 1.3rem/1 var(--printed);text-decoration:none;margin-right:auto}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.3rem/1 var(--printed);text-decoration:none;margin-right:auto}
+.brand img{height:38px;width:auto}
 .bar nav{display:flex;gap:24px}
 .bar nav a{text-decoration:none;font-weight:600;font-size:1.02rem}
 .bar nav a:hover{text-decoration:underline;text-underline-offset:.25em}
