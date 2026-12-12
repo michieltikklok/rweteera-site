@@ -222,15 +222,16 @@ ul,ol{list-style:none}
 .gallery img{width:100%;height:calc(var(--line)*4);object-fit:cover;border:5px solid var(--white);box-shadow:0 1px 5px rgba(13,44,89,.35)}
 @media (min-width:900px){.gallery{grid-template-columns:repeat(3,1fr);column-gap:26px}.gallery img{height:calc(var(--line)*5)}}
 
-/* Motion: text on the ruled pages is written in line by line (see site.js) and
-   photos are stuck down, as each scrolls into view.
+/* Motion, as each thing scrolls into view: pen headings are written in (site.js),
+   body text fades in, photos are laid down and taped.
    .js-anim is only set when the visitor allows motion and scripts run. */
 .js-anim .paper p:not(.in),.js-anim .paper h3:not(.in),.js-anim .paper li:not(.in),.js-anim .paper .hand:not(.in),.js-anim .prose h2:not(.in){opacity:0}
 .js-anim .paper p.act,.js-anim .paper .programs > li,.js-anim .paper li li:not(.in){opacity:1}
-.js-anim .glued,.js-anim .gallery a{transition:transform .6s cubic-bezier(.2,1.5,.35,1),opacity .3s ease-out}
-.js-anim .glued:not(.in),.js-anim .gallery a:not(.in){opacity:0;transform:translateY(-24px) rotate(calc(var(--tilt,0deg)*5)) scale(1.08)}
-.js-anim .glued::before{transition:transform .28s ease-out .42s,opacity .18s ease-out .42s}
-.js-anim .glued:not(.in)::before{opacity:0;transform:translateY(-14px) rotate(var(--tape,-3deg)) scale(1.5)}
+.js-anim .paper p,.js-anim .paper h3,.js-anim .paper li{transition:opacity .8s ease}
+.js-anim .glued,.js-anim .gallery a{transition:transform .8s cubic-bezier(.2,.8,.3,1),opacity .6s ease}
+.js-anim .glued:not(.in),.js-anim .gallery a:not(.in){opacity:0;transform:translateY(-10px) rotate(calc(var(--tilt,0deg)*2.2)) scale(1.03)}
+.js-anim .glued::before{transition:transform .4s ease-out .5s,opacity .4s ease .5s}
+.js-anim .glued:not(.in)::before{opacity:0;transform:translateY(-6px) rotate(var(--tape,-3deg)) scale(1.15)}
 .js-anim .stories .glued:nth-child(2),.js-anim .gallery a:nth-child(even){transition-delay:.1s}
 .js-anim .stories .glued:nth-child(3){transition-delay:.2s}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticker,.envelope,.gallery a{transition:none}}

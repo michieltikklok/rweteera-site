@@ -4,8 +4,8 @@ const setOpen = open => { nav.classList.toggle('open', open); btn.setAttribute('
 btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
 nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
 
-// Text on the ruled pages is written in line by line, and photos are stuck down,
-// as each scrolls into view. The class is set in the page head only when motion is
+// As each scrolls into view: pen headings are written in, body text fades in
+// (see style.css), and photos are stuck down. The class is set in the page head only when motion is
 // allowed; without it, or if anything here fails, everything is simply visible.
 if (document.documentElement.classList.contains('js-anim')) {
   window.rcafAnim = true;
@@ -18,13 +18,13 @@ if (document.documentElement.classList.contains('js-anim')) {
       if (!el.animate) return 0;
       const lh = parseFloat(getComputedStyle(el).lineHeight) || 30;
       const n = Math.max(1, Math.round(el.offsetHeight / lh));
-      const per = Math.min(170, 950 / n), pad = lh * 0.3, frames = [];
+      const per = Math.min(700, 1000 / n), pad = lh * 0.3, frames = [];
       for (let i = 0; i < n; i++) {
         const top = -pad, y0 = i ? i * lh : top, y1 = (i + 1) * lh + (i === n - 1 ? pad : 0);
         const poly = x => `polygon(-3% ${top}px, 103% ${top}px, 103% ${y0}px, ${x} ${y0}px, ${x} ${y1}px, -3% ${y1}px)`;
         frames.push({ clipPath: poly('-3%'), offset: i / n }, { clipPath: poly('103%'), offset: (i + 1) / n });
       }
-      el.animate(frames, { duration: n * per, delay, fill: 'backwards', easing: 'linear' });
+      el.animate(frames, { duration: n * per, delay, fill: 'backwards', easing: 'ease-out' });
       return n * per;
     };
     const io = new IntersectionObserver(entries => {
@@ -33,8 +33,9 @@ if (document.documentElement.classList.contains('js-anim')) {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
         if (e.target.matches('.glued, .gallery a')) { e.target.classList.add('in'); return; }
-        const d = write(e.target, delay);
-        delay = Math.min(delay + Math.min(d * 0.5, 180), 800);
+        if (e.target.matches('.hand, .prose h2')) write(e.target, delay);
+        else { e.target.style.transitionDelay = delay + 'ms'; e.target.classList.add('in'); }
+        delay = Math.min(delay + 70, 420);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     written.forEach(el => io.observe(el));
