@@ -62,7 +62,6 @@ ul,ol{list-style:none}
 .cover-in{display:grid;gap:40px}
 .crest-row{display:flex;align-items:center;gap:16px;margin-bottom:20px}
 .crest{width:72px;height:auto}
-.motto{font:400 1.55rem/1.2 var(--pen);color:var(--teal-light);transform:rotate(-3deg)}
 .cover h1{font:700 clamp(2.5rem,10.5vw,4.6rem)/1.06 var(--printed)}
 .cover-sub{font-size:1.15rem;line-height:1.5;color:rgba(255,255,255,.9);max-width:30em;margin:18px 0 26px}
 .cover-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
@@ -74,7 +73,6 @@ ul,ol{list-style:none}
   .cover-in{grid-template-columns:1fr 430px;column-gap:72px;align-items:center;padding-block:72px 96px}
   .crest{width:96px}
   .crest-row{margin-bottom:28px}
-  .motto{font-size:1.8rem}
   .cover-photo img{height:calc(var(--line)*10)}
 }
 
@@ -225,9 +223,4 @@ ul,ol{list-style:none}
 .gallery img{width:100%;height:calc(var(--line)*4);object-fit:cover;border:5px solid var(--white);box-shadow:0 1px 5px rgba(13,44,89,.35)}
 @media (min-width:900px){.gallery{grid-template-columns:repeat(3,1fr);column-gap:26px}.gallery img{height:calc(var(--line)*5)}}
 
-/* One moment on load: the motto is written in */
-@media (prefers-reduced-motion:no-preference){
-  .motto{animation:write .9s .4s ease-out both}
-  @keyframes write{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10%)}}
-}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticker,.envelope,.gallery a{transition:none}}
