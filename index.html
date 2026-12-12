@@ -4,193 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rweteera Child Aid Community Foundation</title>
-<meta name="description" content="Rweteera Child Aid Community Foundation (RCAF) is a not-for-profit community organisation in Kabarole District, western Uganda, caring for orphans, vulnerable children, disadvantaged youth and widows since 2019.">
+<meta name="description" content="Rweteera Child Aid Community Foundation (RCAF) is a not-for-profit, community-based organization in Kabarole District, western Uganda, caring for orphans, vulnerable children, disadvantaged youth and widows since 2019.">
 <link rel="icon" href="img/icon.jpg">
 <link rel="preload" href="fonts/kalam-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-  @font-face{font-family:Kalam;font-weight:400;font-display:swap;src:url(fonts/kalam-latin-400-normal.woff2) format("woff2")}
-  @font-face{font-family:Kalam;font-weight:700;font-display:swap;src:url(fonts/kalam-latin-700-normal.woff2) format("woff2")}
-  @font-face{font-family:Lora;font-weight:700;font-display:swap;src:url(fonts/lora-latin-700-normal.woff2) format("woff2")}
-  @font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
-  @font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
-  @font-face{font-family:"Source Sans 3";font-weight:700;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format("woff2")}
-
-  /* The site is a school exercise book: a printed cover, ruled pages
-     written in pen, an envelope tucked inside, and a back cover.
-     Everything on the ruled pages sits on a baseline grid of --line. */
-  :root{
-    --navy:#123a73; --navy-deep:#0d2c59; --blue:#1a63b3;
-    --magenta:#b3359a; --magenta-deep:#8f2579;
-    --teal:#14a5b5; --teal-light:#86dbe4;
-    --ink:#17202e; --white:#fff; --rule:#cbe6ea;
-    --line:30px;
-    --printed:Lora,Georgia,"Times New Roman",serif;
-    --pen:Kalam,"Comic Sans MS","Segoe Print",cursive;
-    --body:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
-  }
-  @media (min-width:900px){:root{--line:34px}}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
-  body{margin:0;font-family:var(--body);font-size:calc(var(--line)*.6);line-height:var(--line);color:var(--ink);background:var(--navy)}
-  img{display:block;max-width:100%}
-  a{color:inherit}
-  h1,h2,h3,p,figure,dl,dd,ul{margin:0;padding:0}
-  ul{list-style:none}
-  :focus-visible{outline:3px solid var(--teal-light);outline-offset:3px}
-  .skip{position:absolute;left:-999px}
-  .skip:focus{left:12px;top:12px;z-index:99;background:var(--white);padding:10px 14px}
-
-  /* Stickers: the only buttons */
-  .sticker{display:inline-block;font:700 1.05rem/1 var(--body);text-decoration:none;padding:13px 20px 12px;background:var(--magenta);color:var(--white);transform:rotate(-2deg);transition:transform .15s}
-  .sticker:hover{transform:rotate(0) scale(1.04)}
-  .sticker-white{background:var(--white);color:var(--navy)}
-
-  /* Top bar */
-  .bar{position:sticky;top:0;z-index:40;background:var(--navy);color:var(--white);border-bottom:1px solid rgba(255,255,255,.14)}
-  .bar-in{max-width:1100px;margin:0 auto;padding:0 18px 0 26px;min-height:58px;display:flex;align-items:center;gap:18px}
-  .brand{font:700 1.3rem/1 var(--printed);text-decoration:none;margin-right:auto}
-  .bar nav{display:flex;gap:26px}
-  .bar nav a{text-decoration:none;font-weight:600;font-size:1.02rem}
-  .bar nav a:hover{text-decoration:underline;text-underline-offset:.25em}
-  .bar .sticker{padding:9px 14px 8px;font-size:.98rem}
-  .menu-btn{display:none;background:none;border:0;color:inherit;font:600 1.02rem var(--body);padding:10px 0;cursor:pointer}
-  @media (max-width:760px){
-    .menu-btn{display:block}
-    .bar nav{display:none;position:absolute;left:0;right:0;top:58px;background:var(--navy);flex-direction:column;gap:0;padding:0 26px 14px;border-bottom:1px solid rgba(255,255,255,.14)}
-    .bar nav.open{display:flex}
-    .bar nav a{padding:14px 0;border-top:1px solid rgba(255,255,255,.14);font-size:1.15rem}
-  }
-
-  /* Cover and back cover share the bound spine */
-  .cover,.back{color:var(--white);background:
-    repeating-linear-gradient(180deg,rgba(255,255,255,.5) 0 9px,transparent 9px 20px) 5px 0/1.5px 100% no-repeat,
-    linear-gradient(90deg,var(--navy-deep) 12px,transparent 12px),
-    var(--navy)}
-  .cover-in,.back-in{max-width:1100px;margin:0 auto;padding:36px 18px 56px 26px}
-  .cover-in{display:grid;gap:40px}
-  .crest-row{display:flex;align-items:center;gap:16px;margin-bottom:20px}
-  .crest{width:72px;height:auto}
-  .motto{font:400 1.55rem/1.2 var(--pen);color:var(--teal-light);transform:rotate(-3deg)}
-  h1{font:700 clamp(2.5rem,10.5vw,4.6rem)/1.06 var(--printed)}
-  .cover-sub{font-size:1.15rem;line-height:1.5;color:rgba(255,255,255,.9);max-width:30em;margin:18px 0 26px}
-  .cover-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
-  .plain-link{font-weight:600;text-underline-offset:.25em;text-decoration-thickness:1.5px}
-  .plain-link:hover{color:var(--teal-light)}
-  .cover-photo{margin:0;max-width:460px}
-  .cover .glued figcaption{color:var(--teal-light)}
-  @media (min-width:900px){
-    .cover-in{grid-template-columns:1fr 430px;column-gap:72px;align-items:center;padding-block:72px 96px}
-    .crest{width:96px}
-    .crest-row{margin-bottom:28px}
-    .motto{font-size:1.8rem}
-    .cover-photo img{height:calc(var(--line)*10)}
-  }
-
-  /* Ruled pages */
-  .paper{--margin:26px;color:var(--ink);background-color:var(--white);
-    background-image:
-      linear-gradient(90deg,transparent var(--margin),rgba(179,53,154,.6) var(--margin),rgba(179,53,154,.6) calc(var(--margin) + 1.5px),transparent calc(var(--margin) + 1.5px)),
-      repeating-linear-gradient(180deg,transparent 0,transparent calc(var(--line) - 1px),var(--rule) calc(var(--line) - 1px),var(--rule) var(--line));
-    background-position:0 0,0 calc(var(--line)*-.27);
-    padding:calc(var(--line)*2) 18px calc(var(--line)*2) calc(var(--margin) + 14px)}
-  .page{max-width:760px;margin:0 auto;padding-bottom:calc(var(--line)*2)}
-  .page:last-child{padding-bottom:0}
-  @media (min-width:900px){.paper{--margin:calc(50% - 424px);padding-inline:18px}}
-  .paper p{margin-bottom:var(--line);max-width:38em}
-  .paper h2{font:700 calc(var(--line)*1.2)/calc(var(--line)*2) var(--pen);color:var(--blue);position:relative;top:calc(var(--line)*.32);
-    text-decoration:underline double var(--magenta);text-decoration-thickness:1.5px;text-underline-offset:calc(var(--line)*.2)}
-  .paper h3{font:700 calc(var(--line)*.74)/var(--line) var(--pen);color:var(--blue);position:relative;top:calc(var(--line)*.06)}
-  .paper h2 + .glued,.paper h2 + .stories{margin-top:var(--line)}
-  .first{font-weight:600;color:var(--navy)}
-
-  /* Photos glued in with tape */
-  .glued{position:relative;margin-bottom:var(--line);display:block;text-decoration:none}
-  .glued img{width:100%;height:calc(var(--line)*8);object-fit:cover;border:6px solid var(--white);box-shadow:0 1px 5px rgba(13,44,89,.35)}
-  .glued::before{content:"";position:absolute;z-index:1;left:50%;top:-11px;width:92px;height:24px;margin-left:-46px;background:rgba(20,165,181,.42);transform:rotate(-3deg)}
-  .glued figcaption,.glued .cap{display:block;font:400 calc(var(--line)*.68)/var(--line) var(--pen);color:var(--blue);padding:0 4px;position:relative;top:calc(var(--line)*.06)}
-  .tilt-l{transform:rotate(-1.3deg)}
-  .tilt-r{transform:rotate(1.5deg)}
-  .tilt-r::before{transform:rotate(4deg)}
-  @media (min-width:900px){
-    .glued.aside{float:right;width:300px;margin-left:44px}
-    .glued.aside img{height:calc(var(--line)*9)}
-  }
-  .clear{clear:both}
-
-  /* Programs */
-  .programs li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;margin-bottom:var(--line)}
-  .programs img{width:44px;height:calc(var(--line)*2);object-fit:scale-down}
-  .programs p{margin:0}
-  @media (min-width:900px){.programs li{grid-template-columns:52px 1fr;column-gap:52px;margin-left:-104px}.programs img{width:52px}}
-
-  /* Stories */
-  .stories{display:grid;gap:var(--line)}
-  .stories .glued{margin:0}
-  .stories time{display:block;font:400 calc(var(--line)*.56)/var(--line) var(--body);color:#4d5a6c}
-  .stories .cap{font-weight:700;padding:0}
-  .stories time{padding:0 4px}
-  .stories .cap{padding:0 4px}
-  .stories a:hover .cap{color:var(--magenta)}
-  @media (min-width:900px){.stories{grid-template-columns:repeat(3,1fr);column-gap:34px}}
-
-  /* The envelope */
-  .give{background:var(--magenta);color:var(--white)}
-  .give-in{max-width:1100px;margin:0 auto;padding:56px 18px 60px 26px;display:grid;gap:40px}
-  .give h2,.back h2{font:700 clamp(2rem,7vw,3rem)/1.1 var(--printed)}
-  .give p{font-size:1.15rem;line-height:1.5;max-width:26em;margin:16px 0 24px}
-  .envelope{display:block;position:relative;width:min(100%,380px);aspect-ratio:8/5;background:var(--white);color:var(--navy);text-decoration:none;transform:rotate(-3deg);transition:transform .2s;
-    border:11px solid;border-image:repeating-linear-gradient(-45deg,var(--navy) 0 11px,var(--white) 11px 22px,var(--magenta) 22px 33px,var(--white) 33px 44px) 11;box-shadow:0 10px 24px rgba(60,10,50,.35)}
-  .envelope:hover{transform:rotate(0)}
-  .env-air{position:absolute;left:12px;top:12px;font:700 .78rem/1 var(--body);background:var(--navy);color:var(--white);padding:5px 8px}
-  .env-stamp{position:absolute;right:12px;top:12px;width:56px;padding:5px;border:2px dashed var(--teal);background:var(--white)}
-  .env-addr{position:absolute;left:18%;top:50%;font:400 1.22rem/1.3 var(--pen);color:var(--blue)}
-  .others{display:grid;gap:22px;border-top:1px solid rgba(255,255,255,.4);padding-top:26px}
-  .others h3{font:700 1.3rem/1.2 var(--printed)}
-  .others p{font-size:1.05rem;margin:6px 0 6px}
-  @media (min-width:900px){
-    .give-in{grid-template-columns:1fr 400px;column-gap:72px;align-items:center;padding-block:88px}
-    .others{grid-column:1/-1;grid-template-columns:1fr 1fr;column-gap:72px}
-  }
-
-  /* Back cover */
-  .back-in{padding-block:56px 30px}
-  .mail{display:inline-block;font:700 clamp(1.5rem,6.2vw,2.6rem)/1.2 var(--printed);margin-top:10px;text-decoration-color:var(--teal-light);text-decoration-thickness:2px;text-underline-offset:.16em;overflow-wrap:anywhere}
-  .mail:hover{color:var(--teal-light)}
-  .details{margin-top:34px;max-width:640px;border-top:1px solid rgba(255,255,255,.35)}
-  .details div{display:grid;grid-template-columns:88px 1fr;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.35)}
-  .details dt{font-weight:600;color:var(--teal-light)}
-  .details a{text-decoration:none}
-  .details a:hover{text-decoration:underline}
-  .foot{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;margin-top:56px;font-size:.95rem;color:rgba(255,255,255,.72)}
-
-  /* One moment on load: the motto is written in */
-  @media (prefers-reduced-motion:no-preference){
-    .motto{animation:write .9s .4s ease-out both}
-    @keyframes write{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10%)}}
-  }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticker,.envelope{transition:none}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="#top">Rweteera</a>
-    <nav id="nav" aria-label="Main">
-      <a href="#about">Who we are</a>
-      <a href="#programs">What we do</a>
-      <a href="#stories">Stories</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <a class="brand" href="./">Rweteera</a>
+    <nav id="nav" aria-label="Main"><a href="about/">Who we are</a><a href="services/">What we do</a><a href="./#donate">Get involved</a><a href="our-gallery/">Gallery</a><a href="stories/">Stories</a><a href="contact/">Contact</a></nav>
     <a class="sticker" href="#donate">Donate</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
 
 <main id="main">
-
   <section class="cover" id="top">
     <div class="cover-in">
       <div class="cover-main">
@@ -199,7 +31,7 @@
           <p class="motto">United to serve</p>
         </div>
         <h1>Hope starts with opportunity</h1>
-        <p class="cover-sub">Rweteera Child Aid Community Foundation stands with orphans, vulnerable children, young people, widows and the elderly in Kabarole District, western Uganda.</p>
+        <p class="cover-sub">When we offer opportunity to those in need, we give them a reason to hope.</p>
         <div class="cover-actions">
           <a class="sticker" href="#donate">Donate</a>
           <a class="plain-link" href="#about">Open the book</a>
@@ -215,49 +47,67 @@
   <div class="paper">
 
     <section class="page" id="about">
-      <h2>Who we are</h2>
-      <p class="first">We are a not-for-profit, community-based organisation in western Uganda. Since 2019 we have cared for orphans, vulnerable children, disadvantaged youth and widows.</p>
+      <h2 class="hand">Who we are</h2>
+      <p class="first">We are building a generation that defies the odds</p>
       <figure class="glued aside tilt-r">
         <img src="img/about.jpg" alt="A woman working at a sewing machine on a table outdoors" loading="lazy" width="900" height="973">
         <figcaption>At the sewing machine</figcaption>
       </figure>
-      <p>Children who have lost their parents or been abandoned are given family-based care.</p>
-      <p>Around that, we run practical projects that help families pay for school, earn an income and look after their elders.</p>
+      <p>Rweteera Child Aid Community Foundation (RCAF) is a not for profit community based organization caring for orphans, vulnerable children, disadvantaged youth, and widows in poor communities. RCAF is a social development organization that provides family based care for parentless and abandoned children.</p>
+      <p><a class="more" href="about/">More about us</a></p>
       <div class="clear"></div>
     </section>
 
     <section class="page" id="programs">
-      <h2>What we do</h2>
-      <p class="first">Six programs, run by the community.</p>
+      <h2 class="hand">What we do</h2>
       <ul class="programs">
-        <li><img src="img/p-school.png" alt="" width="57" height="57"><div><h3>School fees</h3><p>We pay school fees so children stay in class and keep learning.</p></div></li>
-        <li><img src="img/p-weaving.png" alt="" width="57" height="57"><div><h3>Women's skills</h3><p>Women learn weaving and basket making, and sell what they make.</p></div></li>
-        <li><img src="img/p-water.png" alt="" width="35" height="50"><div><h3>Water tanks</h3><p>Tanks bring a reliable water supply closer to people's homes.</p></div></li>
-        <li><img src="img/p-bees.png" alt="" width="57" height="57"><div><h3>Bees</h3><p>Families keep hives and sell the honey for a steady income.</p></div></li>
-        <li><img src="img/p-chicken.png" alt="" width="57" height="57"><div><h3>Chickens</h3><p>Households raise poultry for food and for income.</p></div></li>
-        <li><img src="img/p-elderly.png" alt="" width="57" height="58"><div><h3>Elderly pension support</h3><p>Older members of the community receive regular support.</p></div></li>
+        <li><img src="img/p-school.png" alt="" width="57" height="57"><div><h3 class="pen-h"><a href="service/school-fees/">School fees</a></h3><p>School fees, uniform and learning materials for orphaned and vulnerable children.</p></div></li>
+        <li><img src="img/p-weaving.png" alt="" width="57" height="57"><div><h3 class="pen-h"><a href="service/women-skills-project/">Women skills project</a></h3><p>Vocational training in weaving, pottery, knitting, tailoring and hairdressing.</p></div></li>
+        <li><img src="img/p-water.png" alt="" width="35" height="50"><div><h3 class="pen-h"><a href="service/water-tanks/">Water tanks project</a></h3><p>Rainwater harvesting tanks for vulnerable families, schools and community centers.</p></div></li>
+        <li><img src="img/p-bees.png" alt="" width="57" height="57"><div><h3 class="pen-h"><a href="service/bees-project/">Bees project</a></h3><p>Community beekeeping that earns families an income from honey.</p></div></li>
+        <li><img src="img/p-chicken.png" alt="" width="57" height="57"><div><h3 class="pen-h"><a href="service/chicken-project/">Chicken project</a></h3><p>A coop, 30 chicks, feed and training to start a family poultry business.</p></div></li>
+        <li><img src="img/p-elderly.png" alt="" width="57" height="57"><div><h3 class="pen-h"><a href="service/elderly-pension-support-program/">Elderly pension support program</a></h3><p>A small monthly stipend and home visits for vulnerable elders.</p></div></li>
       </ul>
+      <p><a class="more" href="services/">Explore our programs</a></p>
+    </section>
+
+    <section class="page" id="thanks">
+      <div class="note">
+        <h3 class="pen-h">Thank you for your contributions</h3>
+        <p>We are grateful for the change you have helped us achieve.</p>
+        <p><a class="more" href="our-impact/">Read more</a></p>
+      </div>
     </section>
 
     <section class="page" id="stories">
-      <h2>Stories</h2>
+      <h2 class="hand">Our stories</h2>
+      <p>Behind every smile is a story of hope, courage, kindness, and transformation.</p>
       <div class="stories">
-        <a class="glued tilt-r" href="https://rweteera.org/our-impact/">
+        <a class="glued tilt-r" href="our-impact/">
           <img src="img/story-impact.jpg" alt="A woman and a boy standing outside a brick house" loading="lazy" style="object-position:50% 30%" width="393" height="551">
           <time datetime="2025-07-26">26 July 2025</time>
           <span class="cap">Our impact</span>
         </a>
-        <a class="glued tilt-l" href="https://rweteera.org/building-hope-from-the-ground-up/">
+        <a class="glued tilt-l" href="building-hope-from-the-ground-up/">
           <img src="img/story-baskets.jpg" alt="A group of women holding baskets they have woven" loading="lazy" width="984" height="576">
           <time datetime="2025-04-28">28 April 2025</time>
           <span class="cap">Building hope from the ground up</span>
         </a>
-        <a class="glued tilt-r" href="https://rweteera.org/how-one-act-of-kindness-can-change-everything/">
+        <a class="glued tilt-r" href="how-one-act-of-kindness-can-change-everything/">
           <img src="img/story-kindness.jpg" alt="A man sitting in a wheelchair on a village road" loading="lazy" width="984" height="576">
           <time datetime="2025-03-08">8 March 2025</time>
           <span class="cap">How one act of kindness can change everything</span>
         </a>
       </div>
+      <p style="margin-top:var(--line)"><a class="more" href="stories/">View more stories</a></p>
+    </section>
+
+    <section class="page" id="events">
+      <h2 class="hand">Our events</h2>
+      <p>From outreach programs and charity drives to volunteer activities and fundraising events, we are always working to create new opportunities and spread hope.</p>
+      <h3 class="pen-h"><a href="event/save-the-under-privileged/">Save the underprivileged</a></h3>
+      <p>"Save the Underprivileged" is a high-impact outreach and fundraising event organized by Rweteera Child Aid Community Foundation (RCAF) to raise awareness and mobilize resources for vulnerable children, women, and the elderly in the Rweteera community.</p>
+      <p style="margin-bottom:0"><a class="more" href="event/save-the-under-privileged/">Read about the event</a></p>
     </section>
 
   </div>
@@ -278,13 +128,18 @@
       <div class="others">
         <div>
           <h3>Volunteer</h3>
-          <p>Give your time and skills, in Uganda or from where you are.</p>
-          <a class="plain-link" href="mailto:info@rweteera.org?subject=Volunteering">Ask about volunteering</a>
+          <p>Volunteer with us and be part of something meaningful.</p>
+          <a class="plain-link" href="priority/volunteerism/">About volunteering</a>
         </div>
         <div>
           <h3>Partner with us</h3>
-          <p>Schools, churches, businesses and organisations are welcome to work alongside us.</p>
-          <a class="plain-link" href="mailto:info@rweteera.org?subject=Partnership">Ask about partnering</a>
+          <p>Together, we can do more.</p>
+          <a class="plain-link" href="priority/partnerships/">About partnering</a>
+        </div>
+        <div>
+          <h3>Bless the disabled</h3>
+          <p>By providing wheelchairs, we give them the freedom to move, connect with their communities, and experience life beyond their limitations.</p>
+          <a class="plain-link" href="cause/bless-the-disabled/">Read the appeal</a>
         </div>
       </div>
     </div>
@@ -298,21 +153,22 @@
         <div><dt>Phone</dt><dd><a href="tel:+256773986860">+256 773 986 860</a></dd></div>
         <div><dt>Find us</dt><dd>Rweteera, Rurama, Ruteete Sub-county, Kabarole District, Uganda</dd></div>
       </dl>
+      <div class="links">
+        <a href="about/">Our founder</a>
+        <a href="services/">Our programs</a>
+        <a href="stories/">Our stories</a>
+        <a href="priority/partnerships/">Partner with us</a>
+        <a href="contact/">Contact us</a>
+        <a href="https://www.instagram.com/rwetera_childaid_foundation_" rel="noopener">Instagram</a>
+      </div>
       <div class="foot">
         <span>Rweteera Child Aid Community Foundation</span>
         <span>&copy; <span id="yr">2026</span> Rweteera.org</span>
       </div>
     </div>
   </section>
-
 </main>
 
-<script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
-  const setOpen = open => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Close' : 'Menu'; };
-  btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
-  nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
-</script>
+<script src="site.js"></script>
 </body>
 </html>
