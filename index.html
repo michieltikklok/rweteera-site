@@ -17,7 +17,7 @@
   @font-face{font-family:"Source Sans 3";font-weight:700;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format("woff2")}
 
   /* The site is a school exercise book: a printed cover, ruled pages
-     written in pen, an envelope tucked inside, and a back cover.
+     written in pen, and a back cover.
      Everything on the ruled pages sits on a baseline grid of --line. */
   :root{
     --navy:#123a73; --navy-deep:#0d2c59; --blue:#1a63b3;
@@ -136,23 +136,17 @@
   .stories a:hover .cap{color:var(--magenta)}
   @media (min-width:900px){.stories{grid-template-columns:repeat(3,1fr);column-gap:34px}}
 
-  /* The envelope */
+  /* Giving */
   .give{background:var(--magenta);color:var(--white)}
   .give-in{max-width:1100px;margin:0 auto;padding:56px 18px 60px 26px;display:grid;gap:40px}
   .give h2,.back h2{font:700 clamp(2rem,7vw,3rem)/1.1 var(--printed)}
   .give p{font-size:1.15rem;line-height:1.5;max-width:26em;margin:16px 0 24px}
-  .envelope{display:block;position:relative;width:min(100%,380px);aspect-ratio:8/5;background:var(--white);color:var(--navy);text-decoration:none;transform:rotate(-3deg);transition:transform .2s;
-    border:11px solid;border-image:repeating-linear-gradient(-45deg,var(--navy) 0 11px,var(--white) 11px 22px,var(--magenta) 22px 33px,var(--white) 33px 44px) 11;box-shadow:0 10px 24px rgba(60,10,50,.35)}
-  .envelope:hover{transform:rotate(0)}
-  .env-air{position:absolute;left:12px;top:12px;font:700 .78rem/1 var(--body);background:var(--navy);color:var(--white);padding:5px 8px}
-  .env-stamp{position:absolute;right:12px;top:12px;width:56px;padding:5px;border:2px dashed var(--teal);background:var(--white)}
-  .env-addr{position:absolute;left:18%;top:50%;font:400 1.22rem/1.3 var(--pen);color:var(--blue)}
   .others{display:grid;gap:22px;border-top:1px solid rgba(255,255,255,.4);padding-top:26px}
   .others h3{font:700 1.3rem/1.2 var(--printed)}
   .others p{font-size:1.05rem;margin:6px 0 6px}
   @media (min-width:900px){
-    .give-in{grid-template-columns:1fr 400px;column-gap:72px;align-items:center;padding-block:88px}
-    .others{grid-column:1/-1;grid-template-columns:1fr 1fr;column-gap:72px}
+    .give-in{grid-template-columns:1fr 1fr;column-gap:96px;align-items:start;padding-block:88px}
+    .others{border-top:0;padding-top:8px;border-left:1px solid rgba(255,255,255,.4);padding-left:48px}
   }
 
   /* Back cover */
@@ -175,7 +169,7 @@
     .label div:nth-child(4) dd{animation-delay:2.9s;animation-duration:.4s}
     @keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticker,.envelope{transition:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticker{transition:none}}
 </style>
 </head>
 <body>
@@ -275,14 +269,9 @@
       <div>
         <h2>Give to Rweteera</h2>
         <p>Online giving opens here soon. Until then, email us and we will tell you how to donate.</p>
-        <!-- DONATION: swap this mailto link (and the envelope's) for the GoFundMe or other donation URL when ready -->
+        <!-- DONATION: swap this mailto link for the GoFundMe or other donation URL when ready -->
         <a class="sticker sticker-white" href="mailto:info@rweteera.org?subject=I%20would%20like%20to%20donate">Email us to donate</a>
       </div>
-      <a class="envelope" href="mailto:info@rweteera.org?subject=I%20would%20like%20to%20donate" aria-label="Email info@rweteera.org about donating">
-        <span class="env-air">By air mail</span>
-        <span class="env-stamp"><img src="img/logo.png" alt="" width="100" height="100"></span>
-        <span class="env-addr">Rweteera Child Aid<br>Community Foundation<br>Kabarole District, Uganda</span>
-      </a>
       <div class="others">
         <div>
           <h3>Volunteer</h3>
