@@ -8,7 +8,7 @@
 <link rel="icon" href="img/icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
     :root{
     --navy:#123a73;
@@ -23,19 +23,19 @@
     --soft:#515c6e;
     --rule:#d6deea;
     --wrap:1160px;
-    --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
-    --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --display:Lora,Georgia,"Times New Roman",serif;
+    --body:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-  body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--white)}
+  body{margin:0;font-family:var(--body);font-size:1.125rem;line-height:1.6;color:var(--ink);background:var(--white)}
   img{display:block;max-width:100%}
   a{color:inherit}
   p{margin:0 0 1em}
-  h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.02em}
-  h1{font-size:clamp(3rem,9vw,6.4rem);font-weight:800;line-height:.92;letter-spacing:-.035em}
-  h2{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:800;line-height:1.02}
-  h3{font-size:1.3rem;font-weight:600;line-height:1.2}
+  h1,h2,h3{font-family:var(--display);margin:0;font-weight:700}
+  h1{font-size:clamp(2.6rem,6.6vw,4.6rem);line-height:1.08}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15}
+  h3{font-size:1.25rem;font-weight:600;line-height:1.25}
   .wrap{max-width:var(--wrap);margin:0 auto;padding-inline:22px}
   :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
   .skip{position:absolute;left:-999px}
@@ -52,10 +52,10 @@
   /* Header */
   .site-head{position:sticky;top:0;z-index:40;background:var(--navy);color:var(--white)}
   .site-head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.25rem}
   .brand img{height:40px;width:auto}
   .site-nav{display:flex;align-items:center;gap:28px}
-  .site-nav a{text-decoration:none;font-weight:500;font-size:.97rem}
+  .site-nav a{text-decoration:none;font-weight:600;font-size:.97rem}
   .site-nav a:not(.btn):hover{color:var(--teal-light)}
   .site-nav .btn{padding:9px 20px}
   .menu-btn{display:none;background:none;border:0;color:inherit;font:600 1rem var(--body);padding:10px 0 10px 10px;cursor:pointer}
@@ -72,7 +72,7 @@
   .hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,5vw,64px);align-items:end}
   .hero-photo{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
   @media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
-  .hero-motto{font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--teal-light);margin:0 0 20px}
+  .hero-motto{font-family:var(--body);font-weight:600;font-size:1.1rem;color:var(--teal-light);margin:0 0 20px}
   .hero-sub{font-size:clamp(1.1rem,2.2vw,1.35rem);line-height:1.5;max-width:34em;margin:clamp(24px,4vw,40px) 0 0;color:rgba(255,255,255,.88)}
   .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
@@ -110,7 +110,7 @@
   .story h3{margin-top:4px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.18em;text-decoration-thickness:2px}
   .story:hover h3{text-decoration-color:var(--magenta)}
   .story-lead img{aspect-ratio:4/5;object-position:top}
-  .story-lead h3{font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:800}
+  .story-lead h3{font-size:clamp(1.4rem,2.6vw,1.8rem);font-weight:700}
   .story-side{display:grid;gap:clamp(24px,3vw,36px);align-content:start}
   .story-side .story{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start}
   .story-side img{aspect-ratio:1}
@@ -121,7 +121,7 @@
   /* Give */
   .give{background:var(--magenta);color:var(--white);padding:clamp(64px,9vw,120px) 0}
   .give-grid{display:grid;grid-template-columns:6fr 5fr;gap:clamp(32px,6vw,80px);align-items:start}
-  .give h2{font-size:clamp(2.4rem,7vw,4.6rem);line-height:.96}
+  .give h2{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.1}
   .give-text{font-size:1.2rem;line-height:1.5;max-width:28em;margin:24px 0 28px}
   .other-ways{border-top:2px solid var(--white)}
   .other-ways div{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.35)}
@@ -132,7 +132,7 @@
 
   /* Contact and footer */
   .contact{background:var(--navy);color:var(--white);padding:clamp(64px,9vw,110px) 0 clamp(48px,7vw,80px)}
-  .contact-email{display:inline-block;font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,6.4vw,4rem);letter-spacing:-.03em;line-height:1.1;margin-top:.35em;text-decoration-color:var(--teal-light);text-decoration-thickness:.08em;text-underline-offset:.14em;overflow-wrap:anywhere}
+  .contact-email{display:inline-block;font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,5vw,2.8rem);line-height:1.2;margin-top:.35em;text-decoration-color:var(--teal-light);text-decoration-thickness:.08em;text-underline-offset:.14em;overflow-wrap:anywhere}
   .contact-email:hover{color:var(--teal-light)}
   .contact-rest{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;margin:clamp(32px,5vw,56px) 0 0;max-width:46em}
   .contact-rest dt{color:var(--teal-light);font-weight:600;margin-bottom:4px}
