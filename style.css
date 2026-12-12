@@ -60,10 +60,7 @@ ul,ol{list-style:none}
   var(--navy)}
 .cover-in,.back-in{max-width:1100px;margin:0 auto;padding:36px 18px 56px 26px}
 .cover-in{display:grid;gap:40px}
-.cover-title{display:flex;align-items:center;gap:16px}
-.crest{width:70px;height:auto;flex:none}
-.cover h1{font:700 clamp(1.9rem,8.4vw,3.4rem)/1.08 var(--printed)}
-@media (min-width:600px){.crest{width:96px}.cover-title{gap:22px}}
+.cover h1{font:700 clamp(2.5rem,10.5vw,4.2rem)/1.06 var(--printed)}
 .cover-sub{font-size:1.15rem;line-height:1.5;color:rgba(255,255,255,.9);max-width:30em;margin:18px 0 26px}
 .cover-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
 .plain-link{font-weight:600;text-underline-offset:.25em;text-decoration-thickness:1.5px}
@@ -72,9 +69,7 @@ ul,ol{list-style:none}
 .cover .glued figcaption{color:var(--teal-light)}
 @media (min-width:900px){
   .cover-in{grid-template-columns:1fr 400px;column-gap:56px;align-items:center;padding-block:72px 96px}
-  .crest{width:110px}
-  .cover-title{gap:26px}
-  .cover h1{font-size:clamp(2.6rem,4.6vw,3.9rem)}
+  .cover h1{font-size:clamp(3rem,5.4vw,4.6rem)}
   .cover-photo img{height:calc(var(--line)*10)}
 }
 
