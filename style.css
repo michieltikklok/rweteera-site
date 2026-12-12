@@ -33,6 +33,7 @@ ul,ol{list-style:none}
 
 /* Stickers: the only buttons */
 .sticker{display:inline-block;font:700 1.05rem/1 var(--body);text-decoration:none;padding:13px 20px 12px;background:var(--magenta);color:var(--white);transform:rotate(-2deg);transition:transform .15s}
+.sticker-alt{transform:rotate(3deg)}
 .sticker:hover{transform:rotate(0) scale(1.04)}
 .sticker-white{background:var(--white);color:var(--navy)}
 .sticker-teal{background:var(--teal-light);color:var(--navy)}
