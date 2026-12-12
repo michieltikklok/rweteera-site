@@ -4,12 +4,40 @@ const setOpen = open => { nav.classList.toggle('open', open); btn.setAttribute('
 btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
 nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
 
-// Headings are written in and photos are stuck down as they scroll into view.
-// The class is set in the page head only when motion is allowed; without it everything is simply visible.
+// Text on the ruled pages is written in line by line, and photos are stuck down,
+// as each scrolls into view. The class is set in the page head only when motion is
+// allowed; without it, or if anything here fails, everything is simply visible.
 if (document.documentElement.classList.contains('js-anim')) {
   window.rcafAnim = true;
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -10% 0px' });
-  document.querySelectorAll('.hand, .prose h2, .glued, .gallery a').forEach(el => io.observe(el));
+  try {
+    const written = [...document.querySelectorAll('.paper p:not(.act), .paper h3, .paper li, .paper .hand, .prose h2')]
+      .filter(el => !(el.matches('li') && (el.parentElement.closest('li') || el.closest('.programs'))));
+    // Reveal one block: a clip region grows left to right along each line in turn.
+    const write = (el, delay) => {
+      el.classList.add('in');
+      if (!el.animate) return 0;
+      const lh = parseFloat(getComputedStyle(el).lineHeight) || 30;
+      const n = Math.max(1, Math.round(el.offsetHeight / lh));
+      const per = Math.min(170, 950 / n), pad = lh * 0.3, frames = [];
+      for (let i = 0; i < n; i++) {
+        const top = -pad, y0 = i ? i * lh : top, y1 = (i + 1) * lh + (i === n - 1 ? pad : 0);
+        const poly = x => `polygon(-3% ${top}px, 103% ${top}px, 103% ${y0}px, ${x} ${y0}px, ${x} ${y1}px, -3% ${y1}px)`;
+        frames.push({ clipPath: poly('-3%'), offset: i / n }, { clipPath: poly('103%'), offset: (i + 1) / n });
+      }
+      el.animate(frames, { duration: n * per, delay, fill: 'backwards', easing: 'linear' });
+      return n * per;
+    };
+    const io = new IntersectionObserver(entries => {
+      let delay = 0;
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if (e.target.matches('.glued, .gallery a')) { e.target.classList.add('in'); return; }
+        const d = write(e.target, delay);
+        delay = Math.min(delay + Math.min(d * 0.5, 180), 800);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    written.forEach(el => io.observe(el));
+    document.querySelectorAll('.glued, .gallery a').forEach(el => io.observe(el));
+  } catch (err) { document.documentElement.className = ''; }
 }
