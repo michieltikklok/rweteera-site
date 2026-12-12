@@ -87,7 +87,7 @@ ul,ol{list-style:none}
 .page:last-child{padding-bottom:0}
 @media (min-width:900px){.paper{--margin:calc(50% - 424px);padding-inline:18px}}
 .paper p{margin-bottom:var(--line);max-width:38em}
-.hand{font:700 calc(var(--line)*1.2)/calc(var(--line)*2) var(--pen);color:var(--blue);position:relative;top:calc(var(--line)*.32);
+.hand{width:fit-content;font:700 calc(var(--line)*1.2)/calc(var(--line)*2) var(--pen);color:var(--blue);position:relative;top:calc(var(--line)*.32);
   text-decoration:underline double var(--magenta);text-decoration-thickness:1.5px;text-underline-offset:calc(var(--line)*.2)}
 .pen-h{font:700 calc(var(--line)*.74)/var(--line) var(--pen);color:var(--blue);position:relative;top:calc(var(--line)*.06)}
 .pen-h a{text-decoration:none}
@@ -100,11 +100,10 @@ ul,ol{list-style:none}
 /* Photos glued in with tape */
 .glued{position:relative;margin-bottom:var(--line);display:block;text-decoration:none}
 .glued img{width:100%;height:calc(var(--line)*8);object-fit:cover;border:6px solid var(--white);box-shadow:0 1px 5px rgba(13,44,89,.35)}
-.glued::before{content:"";position:absolute;z-index:1;left:50%;top:-11px;width:92px;height:24px;margin-left:-46px;background:rgba(20,165,181,.42);transform:rotate(-3deg)}
+.glued::before{content:"";position:absolute;z-index:1;left:50%;top:-11px;width:92px;height:24px;margin-left:-46px;background:rgba(20,165,181,.42);transform:rotate(var(--tape,-3deg))}
 .glued figcaption,.glued .cap{display:block;font:400 calc(var(--line)*.68)/var(--line) var(--pen);color:var(--blue);padding:0 4px;position:relative;top:calc(var(--line)*.06)}
-.tilt-l{transform:rotate(-1.3deg)}
-.tilt-r{transform:rotate(1.5deg)}
-.tilt-r::before{transform:rotate(4deg)}
+.tilt-l{--tilt:-1.3deg;transform:rotate(var(--tilt))}
+.tilt-r{--tilt:1.5deg;--tape:4deg;transform:rotate(var(--tilt))}
 @media (min-width:900px){
   .glued.aside{float:right;width:300px;margin-left:44px}
   .glued.aside img{height:calc(var(--line)*9)}
@@ -175,7 +174,7 @@ ul,ol{list-style:none}
 
 /* Long-form text written on the lines */
 .prose::after{content:"";display:table;clear:both}
-.prose h2{font:700 calc(var(--line)*.86)/var(--line) var(--pen);color:var(--blue);margin-top:var(--line);position:relative;top:calc(var(--line)*.07);
+.prose h2{width:fit-content;font:700 calc(var(--line)*.86)/var(--line) var(--pen);color:var(--blue);margin-top:var(--line);position:relative;top:calc(var(--line)*.07);
   text-decoration:underline var(--magenta);text-decoration-thickness:1.5px;text-underline-offset:calc(var(--line)*.13)}
 .prose > h2:first-child{margin-top:0}
 .prose h2 + .glued{margin-top:var(--line)}
@@ -216,11 +215,22 @@ ul,ol{list-style:none}
 
 /* Gallery of prints */
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:var(--line) 14px}
-.gallery a{display:block;transition:transform .15s}
-.gallery a:nth-child(3n+1){transform:rotate(-1.1deg)}
-.gallery a:nth-child(3n+2){transform:rotate(.9deg)}
+.gallery a{display:block;transform:rotate(var(--tilt,0deg));transition:transform .15s}
+.gallery a:nth-child(3n+1){--tilt:-1.1deg}
+.gallery a:nth-child(3n+2){--tilt:.9deg}
 .gallery a:hover{transform:rotate(0) scale(1.04);position:relative;z-index:1}
 .gallery img{width:100%;height:calc(var(--line)*4);object-fit:cover;border:5px solid var(--white);box-shadow:0 1px 5px rgba(13,44,89,.35)}
 @media (min-width:900px){.gallery{grid-template-columns:repeat(3,1fr);column-gap:26px}.gallery img{height:calc(var(--line)*5)}}
 
+/* Motion: headings are written in, photos are stuck down, as each scrolls into view.
+   .js-anim is only set when the visitor allows motion and scripts run. */
+.js-anim .hand,.js-anim .prose h2{clip-path:inset(-25% -3% -25% -3%);transition:clip-path .95s cubic-bezier(.3,.1,.3,1)}
+.js-anim .prose h2{transition-duration:.6s}
+.js-anim .hand:not(.in),.js-anim .prose h2:not(.in){clip-path:inset(-25% 103% -25% -3%)}
+.js-anim .glued,.js-anim .gallery a{transition:transform .6s cubic-bezier(.2,1.5,.35,1),opacity .3s ease-out}
+.js-anim .glued:not(.in),.js-anim .gallery a:not(.in){opacity:0;transform:translateY(-24px) rotate(calc(var(--tilt,0deg)*5)) scale(1.08)}
+.js-anim .glued::before{transition:transform .28s ease-out .42s,opacity .18s ease-out .42s}
+.js-anim .glued:not(.in)::before{opacity:0;transform:translateY(-14px) rotate(var(--tape,-3deg)) scale(1.5)}
+.js-anim .stories .glued:nth-child(2),.js-anim .gallery a:nth-child(even){transition-delay:.1s}
+.js-anim .stories .glued:nth-child(3){transition-delay:.2s}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticker,.envelope,.gallery a{transition:none}}
