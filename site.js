@@ -18,13 +18,15 @@ if (document.documentElement.classList.contains('js-anim')) {
       if (!el.animate) return 0;
       const lh = parseFloat(getComputedStyle(el).lineHeight) || 30;
       const n = Math.max(1, Math.round(el.offsetHeight / lh));
-      const per = Math.min(700, 1000 / n), pad = lh * 0.3, frames = [];
+      const per = Math.min(450, 800 / n), pad = lh * 0.3, frames = [];
       for (let i = 0; i < n; i++) {
         const top = -pad, y0 = i ? i * lh : top, y1 = (i + 1) * lh + (i === n - 1 ? pad : 0);
         const poly = x => `polygon(-3% ${top}px, 103% ${top}px, 103% ${y0}px, ${x} ${y0}px, ${x} ${y1}px, -3% ${y1}px)`;
         frames.push({ clipPath: poly('-3%'), offset: i / n }, { clipPath: poly('103%'), offset: (i + 1) / n });
       }
-      el.animate(frames, { duration: n * per, delay, fill: 'backwards', easing: 'ease-out' });
+      // One-line headings use the simpler inset() shape, which every browser animates smoothly.
+      const one = [{ clipPath: 'inset(-30% 103% -30% -3%)' }, { clipPath: 'inset(-30% -3% -30% -3%)' }];
+      el.animate(n === 1 ? one : frames, { duration: n * per, delay, fill: 'backwards', easing: 'linear' });
       return n * per;
     };
     // Everything waiting to appear goes through one queue, revealed strictly top to
@@ -40,9 +42,10 @@ if (document.documentElement.classList.contains('js-anim')) {
       return [best, bp];
     };
     const reveal = el => {
-      if (el.matches('.hand, .prose h2')) { write(el, 0); return 260; }
+      // A pen heading is finished before anything below it starts: wait out its full write.
+      if (el.matches('.hand, .prose h2')) return [write(el, 0), true];
       el.classList.add('in');
-      return el.matches('.glued, .gallery a') ? 150 : 85;
+      return [el.matches('.glued, .gallery a') ? 150 : 85, false];
     };
     const tick = () => {
       timer = null;
@@ -59,8 +62,8 @@ if (document.documentElement.classList.contains('js-anim')) {
       });
       const next = first()[0];
       pending.delete(next); waiting.delete(next); io.unobserve(next);
-      const gap = reveal(next);
-      timer = setTimeout(tick, Math.min(gap, 1000 / (pending.size || 1)));
+      const [gap, hold] = reveal(next);
+      timer = setTimeout(tick, hold ? gap : Math.min(gap, 1000 / (pending.size || 1)));
     };
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting && waiting.has(e.target)) pending.add(e.target); });
