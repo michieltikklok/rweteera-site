@@ -4,8 +4,8 @@ const setOpen = open => { nav.classList.toggle('open', open); btn.setAttribute('
 btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
 nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
 
-// As each scrolls into view: pen headings are written in, body text fades in
-// (see style.css), and photos are stuck down. The class is set in the page head only when motion is
+// As each scrolls into view: all text on the ruled pages is written in, line by
+// line and left to right, and photos are stuck down. The class is set in the page head only when motion is
 // allowed; without it, or if anything here fails, everything is simply visible.
 if (document.documentElement.classList.contains('js-anim')) {
   window.rcafAnim = true;
@@ -18,7 +18,8 @@ if (document.documentElement.classList.contains('js-anim')) {
       if (!el.animate) return 0;
       const lh = parseFloat(getComputedStyle(el).lineHeight) || 30;
       const n = Math.max(1, Math.round(el.offsetHeight / lh));
-      const per = Math.min(420, 760 / n) / k, pad = lh * 0.3, frames = [];
+      const head = el.matches('.hand, .prose h2');
+      const per = (head ? Math.min(420, 760 / n) : Math.min(200, 1600 / n)) / k, pad = lh * 0.3, frames = [];
       for (let i = 0; i < n; i++) {
         const top = -pad, y0 = i ? i * lh : top, y1 = (i + 1) * lh + (i === n - 1 ? pad : 0);
         const poly = x => `polygon(-3% ${top}px, 103% ${top}px, 103% ${y0}px, ${x} ${y0}px, ${x} ${y1}px, -3% ${y1}px)`;
@@ -44,28 +45,33 @@ if (document.documentElement.classList.contains('js-anim')) {
     };
     const reveal = el => {
       const k = Math.min(4, Math.max(1, pending.size / 4));
-      if (el.matches('.hand, .prose h2')) return write(el, 0, k);
-      const d = (el.matches('.glued, .gallery a') ? 420 : el.matches('li') ? 170 : 240) / k;
+      if (!el.matches('.glued, .gallery a')) return write(el, 0, k);   // all text is written in
+      const d = 420 / k;                                               // photos are stuck down
       el.style.setProperty('--d', d + 'ms');
       el.classList.add('in');
       return d;
     };
     const tick = () => {
       timer = null;
-      if (!pending.size) return;
-      // Anything still hidden on screen that sits before the next one goes first.
-      const np = first()[1];
-      waiting.forEach(el => {
-        if (pending.has(el)) return;
-        const p = place(el);
-        if (p[0] < np[0] || (p[0] === np[0] && p[1] < np[1])) {
-          const r = el.getBoundingClientRect();
-          if (r.bottom > 0 && r.top < innerHeight) pending.add(el);
-        }
-      });
-      const next = first()[0];
-      pending.delete(next); waiting.delete(next); io.unobserve(next);
-      timer = setTimeout(tick, reveal(next));
+      while (pending.size) {
+        // Anything still hidden on screen that sits before the next one goes first.
+        const np = first()[1];
+        waiting.forEach(el => {
+          if (pending.has(el)) return;
+          const p = place(el);
+          if (p[0] < np[0] || (p[0] === np[0] && p[1] < np[1])) {
+            const r = el.getBoundingClientRect();
+            if (r.bottom > 0 && r.top < innerHeight) pending.add(el);
+          }
+        });
+        const next = first()[0];
+        pending.delete(next); waiting.delete(next); io.unobserve(next);
+        // Already scrolled out of sight: show it at once and spend no time on it.
+        const r = next.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) { next.classList.add('in'); continue; }
+        timer = setTimeout(tick, reveal(next));
+        return;
+      }
     };
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting && waiting.has(e.target)) pending.add(e.target); });
