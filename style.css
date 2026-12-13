@@ -232,6 +232,4 @@ ul,ol{list-style:none}
 .js-anim .glued:not(.in),.js-anim .gallery a:not(.in){opacity:0;transform:translateY(-10px) rotate(calc(var(--tilt,0deg)*2.2)) scale(1.03)}
 .js-anim .glued::before{transition:transform .4s ease-out .5s,opacity .4s ease .5s}
 .js-anim .glued:not(.in)::before{opacity:0;transform:translateY(-6px) rotate(var(--tape,-3deg)) scale(1.15)}
-.js-anim .stories .glued:nth-child(2),.js-anim .gallery a:nth-child(even){transition-delay:.1s}
-.js-anim .stories .glued:nth-child(3){transition-delay:.2s}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticker,.envelope,.gallery a{transition:none}}

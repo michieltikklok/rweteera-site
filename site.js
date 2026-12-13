@@ -27,18 +27,45 @@ if (document.documentElement.classList.contains('js-anim')) {
       el.animate(frames, { duration: n * per, delay, fill: 'backwards', easing: 'ease-out' });
       return n * per;
     };
-    const io = new IntersectionObserver(entries => {
-      let delay = 0;
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        if (e.target.matches('.glued, .gallery a')) { e.target.classList.add('in'); return; }
-        if (e.target.matches('.hand, .prose h2')) write(e.target, delay);
-        else { e.target.style.transitionDelay = delay + 'ms'; e.target.classList.add('in'); }
-        delay = Math.min(delay + 70, 420);
+    // Everything waiting to appear goes through one queue, revealed strictly top to
+    // bottom (then left to right), each starting a moment after the one before it.
+    const waiting = new Set([...written, ...document.querySelectorAll('.glued, .gallery a')]);
+    const pending = new Set();
+    let timer = null;
+    // Position on the page ignoring tilt and other transforms, so photos in one row tie.
+    const place = el => { let t = 0, l = 0; for (let n = el; n; n = n.offsetParent) { t += n.offsetTop; l += n.offsetLeft; } return [t, l]; };
+    const first = () => {
+      let best = null, bp = null;
+      pending.forEach(el => { const p = place(el); if (!best || p[0] - bp[0] < 0 || (p[0] === bp[0] && p[1] < bp[1])) { best = el; bp = p; } });
+      return [best, bp];
+    };
+    const reveal = el => {
+      if (el.matches('.hand, .prose h2')) { write(el, 0); return 260; }
+      el.classList.add('in');
+      return el.matches('.glued, .gallery a') ? 150 : 85;
+    };
+    const tick = () => {
+      timer = null;
+      if (!pending.size) return;
+      // Anything still hidden on screen that sits before the next one goes first.
+      const np = first()[1];
+      waiting.forEach(el => {
+        if (pending.has(el)) return;
+        const p = place(el);
+        if (p[0] < np[0] || (p[0] === np[0] && p[1] < np[1])) {
+          const r = el.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < innerHeight) pending.add(el);
+        }
       });
+      const next = first()[0];
+      pending.delete(next); waiting.delete(next); io.unobserve(next);
+      const gap = reveal(next);
+      timer = setTimeout(tick, Math.min(gap, 1000 / (pending.size || 1)));
+    };
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting && waiting.has(e.target)) pending.add(e.target); });
+      if (!timer) tick();
     }, { rootMargin: '0px 0px -8% 0px' });
-    written.forEach(el => io.observe(el));
-    document.querySelectorAll('.glued, .gallery a').forEach(el => io.observe(el));
+    waiting.forEach(el => io.observe(el));
   } catch (err) { document.documentElement.className = ''; }
 }
