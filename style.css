@@ -222,12 +222,13 @@ ul,ol{list-style:none}
 .gallery img{width:100%;height:calc(var(--line)*4);object-fit:cover;border:5px solid var(--white);box-shadow:0 1px 5px rgba(13,44,89,.35)}
 @media (min-width:900px){.gallery{grid-template-columns:repeat(3,1fr);column-gap:26px}.gallery img{height:calc(var(--line)*5)}}
 
-/* Motion, as each thing scrolls into view: all text on the ruled pages is written
-   in line by line (site.js), photos are laid down and taped. site.js runs them one
-   at a time, top to bottom, and sets --d, the duration, on each photo.
+/* Motion, as each thing scrolls into view: pen titles are written in (site.js),
+   body text fades in, photos are laid down and taped. site.js runs them one at a
+   time, top to bottom, and sets --d, the duration, on each.
    .js-anim is only set when the visitor allows motion and scripts run. */
 .js-anim .paper p:not(.in),.js-anim .paper h3:not(.in),.js-anim .paper li:not(.in),.js-anim .paper .hand:not(.in),.js-anim .prose h2:not(.in){opacity:0}
 .js-anim .paper p.act,.js-anim .paper .programs > li,.js-anim .paper li li:not(.in){opacity:1}
+.js-anim .paper p,.js-anim .paper li{transition:opacity var(--d,.24s) ease}
 .js-anim .glued,.js-anim .gallery a{transition:transform var(--d,.42s) cubic-bezier(.2,.8,.3,1),opacity var(--d,.42s) ease}
 .js-anim .glued:not(.in),.js-anim .gallery a:not(.in){opacity:0;transform:translateY(-10px) rotate(calc(var(--tilt,0deg)*2.2)) scale(1.03)}
 .js-anim .glued::before{transition:transform calc(var(--d,.42s)*.5) ease-out calc(var(--d,.42s)*.5),opacity calc(var(--d,.42s)*.5) ease calc(var(--d,.42s)*.5)}

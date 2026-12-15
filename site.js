@@ -4,8 +4,8 @@ const setOpen = open => { nav.classList.toggle('open', open); btn.setAttribute('
 btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
 nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
 
-// As each scrolls into view: all text on the ruled pages is written in, line by
-// line and left to right, and photos are stuck down. The class is set in the page head only when motion is
+// As each scrolls into view: pen titles are written in, body text fades in
+// (see style.css), and photos are stuck down. The class is set in the page head only when motion is
 // allowed; without it, or if anything here fails, everything is simply visible.
 if (document.documentElement.classList.contains('js-anim')) {
   window.rcafAnim = true;
@@ -18,8 +18,7 @@ if (document.documentElement.classList.contains('js-anim')) {
       if (!el.animate) return 0;
       const lh = parseFloat(getComputedStyle(el).lineHeight) || 30;
       const n = Math.max(1, Math.round(el.offsetHeight / lh));
-      const head = el.matches('.hand, .prose h2');
-      const per = (head ? Math.min(420, 760 / n) : Math.min(200, 1600 / n)) / k, pad = lh * 0.3, frames = [];
+      const per = Math.min(420, 760 / n) / k, pad = lh * 0.3, frames = [];
       for (let i = 0; i < n; i++) {
         const top = -pad, y0 = i ? i * lh : top, y1 = (i + 1) * lh + (i === n - 1 ? pad : 0);
         const poly = x => `polygon(-3% ${top}px, 103% ${top}px, 103% ${y0}px, ${x} ${y0}px, ${x} ${y1}px, -3% ${y1}px)`;
@@ -45,8 +44,9 @@ if (document.documentElement.classList.contains('js-anim')) {
     };
     const reveal = el => {
       const k = Math.min(4, Math.max(1, pending.size / 4));
-      if (!el.matches('.glued, .gallery a')) return write(el, 0, k);   // all text is written in
-      const d = 420 / k;                                               // photos are stuck down
+      if (el.matches('.hand, .prose h2, .paper h3')) return write(el, 0, k);   // pen titles are written in
+      // photos are stuck down; body text fades in
+      const d = (el.matches('.glued, .gallery a') ? 420 : el.matches('li') ? 170 : 240) / k;
       el.style.setProperty('--d', d + 'ms');
       el.classList.add('in');
       return d;
